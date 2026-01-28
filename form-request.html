@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>申請フォーム | Request Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'ヒラギノ角ゴ Pro', 'Meiryo', 'メイリオ', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .form-content {
+            padding: 40px 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+        
+        .conditional-section {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .conditional-section.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+        
+        .radio-option input,
+        .checkbox-option input {
+            width: auto;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .radio-option label,
+        .checkbox-option label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+        
+        button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .form-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 申請フォーム</h1>
+            <p>以下の項目を入力して申請を送信してください</p>
+        </div>
+        
+        <div class="form-content">
+            <form id="requestForm">
+                <!-- 基本情報 -->
+                <div class="form-group">
+                    <label for="requestType">申請タイプ <span class="required">*</span></label>
+                    <select id="requestType" name="request_type" required>
+                        <option value="">-- 選択してください --</option>
+                        <option value="休暇申請">休暇申請</option>
+                        <option value="権限申請">権限申請</option>
+                        <option value="IT依頼">IT依頼</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeeName">氏名 <span class="required">*</span></label>
+                    <input type="text" id="employeeName" name="employee_name" placeholder="山田 太郎" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeeEmail">メールアドレス <span class="required">*</span></label>
+                    <input type="email" id="employeeEmail" name="employee_email" placeholder="yamada@company.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="department">部署 <span class="required">*</span></label>
+                    <input type="text" id="department" name="department" placeholder="営業部" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title">件名 <span class="required">*</span></label>
+                    <input type="text" id="title" name="title" placeholder="申請の件名を入力" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">詳細説明 <span class="required">*</span></label>
+                    <textarea id="description" name="description" placeholder="申請内容の詳細を入力してください..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="urgency">緊急度 <span class="required">*</span></label>
+                    <select id="urgency" name="urgency" required>
+                        <option value="通常">通常</option>
+                        <option value="緊急">緊急</option>
+                        <option value="最優先">最優先</option>
+                    </select>
+                </div>
+                
+                <!-- Section: 休暇申請 -->
+                <div id="section_leave" class="conditional-section">
+                    <div class="section-title">📅 休暇情報</div>
+                    
+                    <div class="form-group">
+                        <label for="leaveType">休暇タイプ <span class="required">*</span></label>
+                        <select id="leaveType" name="leave_type">
+                            <option value="">-- 選択してください --</option>
+                            <option value="年次有給休暇">年次有給休暇</option>
+                            <option value="病気休暇">病気休暇</option>
+                            <option value="特別休暇">特別休暇</option>
+                            <option value="無給休暇">無給休暇</option>
+                            <option value="代休">代休</option>
+                            <option value="その他">その他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="leaveStartDate">開始日 <span class="required">*</span></label>
+                        <input type="date" id="leaveStartDate" name="leave_start_date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="leaveEndDate">終了日 <span class="required">*</span></label>
+                        <input type="date" id="leaveEndDate" name="leave_end_date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="leaveDays">日数 <span class="required">*</span></label>
+                        <input type="number" id="leaveDays" name="leave_days" min="0.5" step="0.5" readonly>
+                        <small>開始日と終了日を選択すると自動計算されます</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="leaveReason">理由</label>
+                        <textarea id="leaveReason" name="leave_reason" placeholder="休暇の理由を入力してください..." rows="3"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Section: 権限申請 -->
+                <div id="section_permission" class="conditional-section">
+                    <div class="section-title">🔐 権限情報</div>
+                    
+                    <div class="form-group">
+                        <label for="permissionType">権限タイプ <span class="required">*</span></label>
+                        <select id="permissionType" name="permission_type">
+                            <option value="">-- 選択してください --</option>
+                            <option value="社内システム">社内システム (ERP, CRM, HRM...)</option>
+                            <option value="データベース">データベース (MySQL, PostgreSQL...)</option>
+                            <option value="サーバー">サーバー / VPS</option>
+                            <option value="クラウド">クラウドサービス (AWS, GCP, Azure...)</option>
+                            <option value="メール">メール / Google Workspace</option>
+                            <option value="ネットワーク">ネットワーク / VPN</option>
+                            <option value="その他">その他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="permissionSystem">システム名 / サービス名 <span class="required">*</span></label>
+                        <input type="text" id="permissionSystem" name="permission_system" placeholder="例: 本番データベース, AWS アカウント...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="permissionPurpose">使用目的 <span class="required">*</span></label>
+                        <textarea id="permissionPurpose" name="permission_purpose" placeholder="権限が必要な理由を詳しく入力してください..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>権限レベル <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="permRead" name="permission_level" value="読取のみ">
+                                <label for="permRead">
+                                    <strong>読取のみ</strong> - 閲覧のみ可能
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="permWrite" name="permission_level" value="読取/書込">
+                                <label for="permWrite">
+                                    <strong>読取/書込</strong> - 閲覧と編集が可能
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="permAdmin" name="permission_level" value="管理者">
+                                <label for="permAdmin">
+                                    <strong>管理者</strong> - 全ての権限
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="permissionDuration">有効期間</label>
+                        <select id="permissionDuration" name="permission_duration">
+                            <option value="永続">永続</option>
+                            <option value="1ヶ月">1ヶ月</option>
+                            <option value="3ヶ月">3ヶ月</option>
+                            <option value="6ヶ月">6ヶ月</option>
+                            <option value="1年">1年</option>
+                            <option value="一時的">一時的（目的欄に記載）</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Section: IT依頼 -->
+                <div id="section_it" class="conditional-section">
+                    <div class="section-title">💻 IT依頼情報</div>
+                    
+                    <div class="form-group">
+                        <label for="itCategory">カテゴリー <span class="required">*</span></label>
+                        <select id="itCategory" name="it_category">
+                            <option value="">-- 選択してください --</option>
+                            <option value="ハードウェア">ハードウェア (PC, モニター...)</option>
+                            <option value="ソフトウェア">ソフトウェア / ライセンス</option>
+                            <option value="ネットワーク">ネットワーク / インターネット</option>
+                            <option value="アカウント">アカウント / メール</option>
+                            <option value="保守">保守 / 修理</option>
+                            <option value="技術サポート">技術サポート</option>
+                            <option value="その他">その他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>問題タイプ</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="itNew" name="it_issue_type" value="新規依頼" checked>
+                                <label for="itNew">新規依頼 (購入、新規インストール...)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="itProblem" name="it_issue_type" value="障害">
+                                <label for="itProblem">障害 / エラー対応</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="itUpgrade" name="it_issue_type" value="アップグレード">
+                                <label for="itUpgrade">アップグレード / 改善</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itLocation">場所 / 部屋番号</label>
+                        <input type="text" id="itLocation" name="it_location" placeholder="例: 3階 営業部">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itAssetId">資産番号（わかる場合）</label>
+                        <input type="text" id="itAssetId" name="it_asset_id" placeholder="機器の資産番号">
+                    </div>
+                </div>
+                
+                <button type="submit">申請を送信</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // セクションの表示/非表示制御
+        const requestTypeSelect = document.getElementById('requestType');
+        const sections = {
+            '休暇申請': document.getElementById('section_leave'),
+            '権限申請': document.getElementById('section_permission'),
+            'IT依頼': document.getElementById('section_it')
+        };
+        
+        requestTypeSelect.addEventListener('change', function() {
+            // 全セクション非表示
+            Object.values(sections).forEach(section => {
+                if (section) section.classList.remove('active');
+            });
+            
+            // 選択されたセクションを表示
+            const selectedSection = sections[this.value];
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+        });
+        
+        // 休暇日数の自動計算
+        const startDateInput = document.getElementById('leaveStartDate');
+        const endDateInput = document.getElementById('leaveEndDate');
+        const leaveDaysInput = document.getElementById('leaveDays');
+        
+        function calculateLeaveDays() {
+            if (startDateInput.value && endDateInput.value) {
+                const start = new Date(startDateInput.value);
+                const end = new Date(endDateInput.value);
+                const diffTime = Math.abs(end - start);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+                leaveDaysInput.value = diffDays;
+            }
+        }
+        
+        startDateInput.addEventListener('change', calculateLeaveDays);
+        endDateInput.addEventListener('change', calculateLeaveDays);
+        
+        // 今日以降の日付のみ選択可能
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelectorAll('input[type="date"]').forEach(input => {
+            input.setAttribute('min', today);
+        });
+        
+        // フォーム送信処理
+        document.getElementById('requestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // アクティブなセクションのrequiredフィールドをチェック
+            const activeSection = document.querySelector('.conditional-section.active');
+            if (activeSection) {
+                const requiredFields = activeSection.querySelectorAll('[required]');
+                let isValid = true;
+                
+                requiredFields.forEach(field => {
+                    if (!field.value) {
+                        isValid = false;
+                        field.style.borderColor = '#e74c3c';
+                        setTimeout(() => {
+                            field.style.borderColor = '';
+                        }, 3000);
+                    }
+                });
+                
+                if (!isValid) {
+                    alert('⚠️ 必須項目を全て入力してください');
+                    return;
+                }
+            }
+            
+            // フォームデータ収集
+            const formData = new FormData(this);
+            const data = {};
+            
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            // タイムスタンプ追加
+            data.timestamp = new Date().toISOString();
+            
+            console.log('送信データ:', data);
+            
+            // n8n Webhookに送信
+            const webhookUrl = 'https://prodesteam.app.n8n.cloud/webhook/form-request';
+            
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = '送信中...';
+            submitButton.disabled = true;
+            
+            fetch(webhookUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('送信に失敗しました');
+                }
+                return response.json();
+            })
+            .then(data => {
+                alert('✅ 申請が正常に送信されました!\n\n' +
+                      '申請ID: ' + (data.requestId || '処理中') + '\n' +
+                      '確認メールをお送りしました。\n\n' +
+                      'ご利用ありがとうございます!');
+                
+                this.reset();
+                Object.values(sections).forEach(section => {
+                    if (section) section.classList.remove('active');
+                });
+                
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            })
+            .catch(error => {
+                console.error('エラー:', error);
+                alert('❌ 送信中にエラーが発生しました。\n\n' +
+                      '後ほど再試行するか、ITサポートにお問い合わせください。\n\n' +
+                      'エラー詳細: ' + error.message);
+                
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            });
+        });
+        
+        // リアルタイムバリデーション
+        document.querySelectorAll('input[required], select[required], textarea[required]').forEach(field => {
+            field.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.style.borderColor = '#e74c3c';
+                } else {
+                    this.style.borderColor = '#4CAF50';
+                    setTimeout(() => {
+                        this.style.borderColor = '';
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
